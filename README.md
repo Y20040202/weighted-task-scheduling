@@ -19,7 +19,7 @@
 
 | 成员 | 负责的改动 | 交付检查 |
 |---|---|---|
-| 1 | CLI、TSV 读写和运行说明 | 端到端输出与样例一致 |
+| 1 | CLI、TSV 读写、运行说明，线性与二分前驱查找对照 | 端到端输出与样例一致，能用比较次数解释不同分布下查找的成本 |
 | 2 | 二分前驱、动态规划、回溯和证明 | 返回最大收益和可执行的任务序列 |
 | 3 | 贪心、穷举、随机对拍和边界测试 | 能复现贪心反例，并用穷举核对小输入 |
 | 4 | 性能与分布实验、原始记录和图表 | 五组正式输入都能复现，记录环境、用时和内存 |
@@ -27,9 +27,23 @@
 
 从 `main` 创建功能分支，各成员通过 Pull Request 合并改动。PR 中写明改了什么、运行了什么命令、得到什么结果。负责下一步验收的成员可以直接据此复查。
 
+成员 1 的前驱查找实验可单独运行。在仓库根目录执行 `python benchmark_predecessors.py`，按 100、500、1,000 项比较相接和全重叠输入，并核对一组课程数据。脚本对七组输入逐项验证前驱数组，将比较次数和每组五次查找耗时写入 [实验结果](./results/predecessors.tsv)。二分对照使用标准库 `bisect_right`。读取和排序均在计时前完成。
+
+[实验报告表格、30 秒口播稿及成员 2 的前驱接口核对](./results/前驱查找_报告与答辩.md)
+
 ## 运行与提交进度
 
-当前版本为协作起点，已收录上述输入、预期输出和实施计划。建议使用 Python 3 标准库。下列为约定的求解接口，待成员 1、2 提交入口与求解器后，在仓库根目录验证并记录实际测试的 Python 版本。
+在包含 `main.py` 的仓库根目录打开终端。命令行与 TSV 模块使用 Python 标准库，已在 Windows、Python 3.13.5 下测试，无需安装第三方包。可以先查看参数、读取样例并运行成员 1 的测试。
+
+```powershell
+python main.py schedule --help
+python -c "from task_io import read_tasks; tasks=read_tasks('examples/tasks.tsv'); print(len(tasks), tasks[0])"
+python -m unittest discover -s tests -p test_member1.py -v
+```
+
+样例应读出 `4 ('T1', 0, 3, 5)`。读入时保留 ID 原文，包括前导零。ID 应唯一且非空；输出以英文逗号连接 ID，因此输入 ID 内不能含英文逗号。格式错误时，程序给出错误位置并以非零状态退出。
+
+成员 2 提供仓库根目录的 `scheduler.py` 后即可运行下面的求解命令。`solve(tasks)` 接收 `(task_id, start, end, value)` 元组列表，返回 `(max_value, selected_ids)`，其中 ID 按执行顺序排列。读写和 CLI 的独立测试使用约定的求解返回值，实际算法结果在两部分合并后验收。
 
 ```powershell
 python main.py schedule --tasks examples/tasks.tsv --out result.tsv
