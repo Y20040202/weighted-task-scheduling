@@ -1,0 +1,8 @@
+/student_data/*
+!/student_data/02_scheduling/
+/高级算法设计与分析_课程大作业_说明.docx
+~$*
+__pycache__/
+*.py[cod]
+.venv/
+/result.tsv
