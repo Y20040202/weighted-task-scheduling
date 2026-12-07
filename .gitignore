@@ -6,3 +6,4 @@ __pycache__/
 *.py[cod]
 .venv/
 /result.tsv
+/results/前驱查找_报告与答辩.md
