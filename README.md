@@ -4,6 +4,7 @@
 
 ## 当前可以使用的材料
 
+- [成员 2 交接说明：开发分支、函数接口和三组验收输入](./docs/成员2交接.md)。本联调分支的 `scheduler.py` 由 Codex 补写以验证 CLI，正式实现由成员 2 接手审阅或编写。
 - [五人分工、算法设计与验收计划](./题目02_任务调度与资源分配_实现计划.md)
 - [四任务输入](./examples/tasks.tsv) 和 [预期输出](./examples/expected.tsv)
 - [贪心反例](./student_data/02_scheduling/greedy_counterexample.tsv) 和 [最优方案](./examples/counterexample_expected.tsv)
@@ -33,25 +34,27 @@
 
 ## 运行与提交进度
 
-在包含 `main.py` 的仓库根目录打开终端。命令行与 TSV 模块使用 Python 标准库，已在 Windows、Python 3.13.5 下测试，无需安装第三方包。可以先查看参数、读取样例并运行成员 1 的测试。
+在包含 `main.py` 的项目根目录打开 PowerShell。第一阶段的本地联调版使用 Python 标准库，已在 Windows、Python 3.13.5 下测试，无需安装第三方包。
 
 ```powershell
 python main.py schedule --help
-python -c "from task_io import read_tasks; tasks=read_tasks('examples/tasks.tsv'); print(len(tasks), tasks[0])"
-python -m unittest discover -s tests -p test_member1.py -v
+python main.py schedule --tasks examples/tasks.tsv --out result.tsv
+Get-Content -Encoding UTF8 result.tsv
+python -m unittest discover -s tests -v
 ```
 
-样例应读出 `4 ('T1', 0, 3, 5)`。读入时保留 ID 原文，包括前导零。ID 应唯一且非空；输出以英文逗号连接 ID，因此输入 ID 内不能含英文逗号。格式错误时，程序给出错误位置并以非零状态退出。
+样例结果为 `11 / 3 / T1,T2,T4`。读入时保留 ID 原文，包括前导零。ID 应唯一且非空；输出以英文逗号连接 ID，因此输入 ID 内不能含英文逗号。格式错误时，程序给出错误位置并以非零状态退出。
 
-成员 2 提供仓库根目录的 `scheduler.py` 后即可运行下面的求解命令。`solve(tasks)` 接收 `(task_id, start, end, value)` 元组列表，返回 `(max_value, selected_ids)`，其中 ID 按执行顺序排列。读写和 CLI 的独立测试使用约定的求解返回值，实际算法结果在两部分合并后验收。
+在 [scheduler.py](./scheduler.py) 中，`solve(tasks)` 接收 `(task_id, start, end, value)` 元组列表，返回最大收益和按执行顺序排列的原始 ID。算法按结束时间排序，对每个任务二分查找兼容前缀。前 i 项的最优方案要么跳过第 i 项，要么取其收益并接上兼容前缀的最优方案。两者取较大值，沿最优分支回溯即可恢复所选 ID。总时间为 O(n log n)，空间为 O(n)。
 
 ```powershell
-python main.py schedule --tasks examples/tasks.tsv --out result.tsv
+python main.py schedule --tasks student_data/02_scheduling/greedy_counterexample.tsv --out result.tsv
 python main.py schedule --tasks student_data/02_scheduling/medium_1k/tasks.tsv --out result.tsv
 ```
 
 - [x] 题目定义、正式测试数据、样例输入与预期输出、五人分工。
-- [ ] 核心源码、可执行入口、准确的环境及依赖说明、通过验证的运行命令。
-- [ ] 正确性测试、五组实验的原始记录与对比结果。
+- [x] 本地联调版的核心源码、可执行入口、环境依赖和运行命令。两个小例与预期输出一致；1,000 项正式输入选出 121 项，总收益 12,607。[三组实际输出](./results/phase1)
+- [x] 第一阶段正确性测试。命令行测试调用真实求解器，校验原始 ID、数量、收益和相邻区间；200 组固定种子的小输入与子集穷举逐一核对最优值。
+- [ ] 后续五组正式数据的完整求解耗时、内存、原始记录与分布对比。
 - [ ] 4–6 页报告，覆盖算法与伪代码、正确性与复杂度、实验、改进与局限、实际成员贡献。
 - [ ] 演示视频及可访问链接；提交前用教师可访问的账号核验仓库与视频。
