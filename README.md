@@ -5,6 +5,7 @@
 ## 当前可以使用的材料
 
 - [成员 2 交接说明：开发分支、函数接口和三组验收输入](./docs/成员2交接.md)。本联调分支的 `scheduler.py` 由 Codex 补写以验证 CLI，正式实现由成员 2 接手审阅或编写。
+- [成员 3 对照与测试记录：最早结束贪心、子集穷举与 200 组随机对拍](./docs/成员3对照与测试记录.md)
 - [五人分工、算法设计与验收计划](./题目02_任务调度与资源分配_实现计划.md)
 - [四任务输入](./examples/tasks.tsv) 和 [预期输出](./examples/expected.tsv)
 - [贪心反例](./student_data/02_scheduling/greedy_counterexample.tsv) 和 [最优方案](./examples/counterexample_expected.tsv)
@@ -39,6 +40,7 @@ python main.py schedule --help
 python main.py schedule --tasks examples/tasks.tsv --out result.tsv
 Get-Content -Encoding UTF8 result.tsv
 python -m unittest discover -s tests -v
+python baselines.py
 ```
 
 样例结果为 `11 / 3 / T1,T2,T4`。读入时保留 ID 原文，包括前导零。ID 应唯一且非空；输出以英文逗号连接 ID，因此输入 ID 内不能含英文逗号。格式错误时，程序给出错误位置并以非零状态退出。
@@ -52,7 +54,7 @@ python main.py schedule --tasks student_data/02_scheduling/medium_1k/tasks.tsv -
 
 - [x] 题目定义、正式测试数据、样例输入与预期输出、五人分工。
 - [x] 本地联调版的核心源码、可执行入口、环境依赖和运行命令。两个小例与预期输出一致；1,000 项正式输入选出 121 项，总收益 12,607。[三组实际输出](./results/phase1)
-- [x] 第一阶段正确性测试。命令行测试调用真实求解器，校验原始 ID、数量、收益和相邻区间；200 组固定种子的小输入与子集穷举逐一核对最优值。
+- [x] 第一阶段正确性测试与成员 3 对照实验。[baselines.py](./baselines.py) 提供最早结束贪心、独立子集穷举、结果合法性校验与命令行对照演示；200 组固定种子（`seed=20261207`）小输入与子集穷举逐一核对最优值，反例与五组正式数据贪心收益与计划参照值一致。
 - [ ] 后续五组正式数据的完整求解耗时、内存、原始记录与分布对比。
 - [ ] 4–6 页报告，覆盖算法与伪代码、正确性与复杂度、实验、改进与局限、实际成员贡献。
 - [ ] 演示视频及可访问链接；提交前用教师可访问的账号核验仓库与视频。
