@@ -1,0 +1,3 @@
+# 运行时只依赖 Python 3 标准库；下列包仅用于 benchmark.py 出图。
+# 缺 matplotlib 时 benchmark 仍可跑完，只是跳过 fig_scale.png / fig_distribution.png。
+matplotlib>=3.8
