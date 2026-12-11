@@ -1,8 +1,20 @@
-/student_data/*
-!/student_data/02_scheduling/
-/高级算法设计与分析_课程大作业_说明.docx
-~$*
+# Python
 __pycache__/
 *.py[cod]
 .venv/
+.venv*/
+.idea/
+.vscode/
+.pytest_cache/
+
+# 运行产物（可随时重建）
+/work/
 /result.tsv
+
+# 课程原始材料保留规则
+/student_data/*
+!/student_data/02_scheduling/
+
+# 临时文件
+~$*
+*.tmp

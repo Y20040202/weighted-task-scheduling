@@ -1,0 +1,9 @@
+{
+  "module": "weighted-task-scheduling-main\\scheduler.py",
+  "parser": "D:\\DownLoad\\BrowerDownload\\weighted-task-scheduling-main\\weighted-task-scheduling-main\\task_io.py",
+  "tasks": 10000,
+  "max_value": 21867,
+  "selected_count": 188,
+  "peak_mib": 2.696,
+  "seconds_under_tracer": 0.2121
+}

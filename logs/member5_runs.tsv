@@ -1,0 +1,6 @@
+dataset	task_count	max_value	selected_count	solve_seconds	verify_seconds	status
+medium_1k	1000	12607	121	0.068331	0.064991	校验通过
+dense_10k	10000	21867	188	0.085804	0.075678	校验通过
+large_10k	10000	124839	1251	0.085535	0.078107	校验通过
+sparse_10k	10000	503480	5850	0.093465	0.078685	校验通过
+stress_100k	100000	1253115	12460	0.310659	0.250667	校验通过
