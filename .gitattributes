@@ -1,0 +1,9 @@
+# 统一换行与二进制识别，避免 Windows/Linux 协作时的无意义 diff
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# 二进制文件不做换行转换
+*.png binary
+*.docx binary
+*.exe binary

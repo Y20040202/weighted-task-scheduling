@@ -1,0 +1,2 @@
+# Optional dependency for rebuilding the DOCX report from its Markdown source.
+python-docx>=1.1

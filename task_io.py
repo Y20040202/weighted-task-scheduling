@@ -47,6 +47,7 @@ def read_tasks(path: str | Path) -> list[Task]:
 def write_result(path: str | Path, max_value: int, selected_ids: list[str]) -> None:
     """写出一份 TSV；全部写入成功后才替换目标文件。"""
     destination = Path(path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=destination.parent) as directory:
         temporary = Path(directory) / "result.tsv"
         with temporary.open("w", encoding="utf-8", newline="") as output:
